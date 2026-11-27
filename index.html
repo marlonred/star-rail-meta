@@ -9,35 +9,24 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: faixa do patch no topo, abas, e uma "plataforma de trem" por tier — cada tier é um trilho com vagões por função. */
+/* Visual: preto profundo + vermelho, painéis de vidro fosco sobre esferas de luz desfocadas. Tema escuro único, por escolha. */
 :root {
-  --bg: #0d1020;
-  --bg-2: #141a31;
-  --panel: #1a2140;
-  --line: #2b3560;
-  --fg: #e8ebf7;
-  --muted: #9aa3c7;
-  --accent: #f2c66d;      /* dourado do Expresso Astral */
-  --accent-ink: #1a1405;
-  --link: #8fb4ff;
-  --t0: #ff7a7a; --t05: #ffa86b; --t1: #f2c66d; --t15: #b9dd6a; --t2: #6fd3b0; --t3: #6fb3e8; --t4: #9a94e8; --t5: #8a8fa8;
+  --bg: #050507;
+  --bg-2: rgba(255, 255, 255, 0.05);
+  --panel: rgba(22, 14, 18, 0.55);
+  --line: rgba(255, 255, 255, 0.10);
+  --fg: #f5eff0;
+  --muted: #a8999c;
+  --accent: #ff2e48;      /* vermelho principal */
+  --accent-2: #ff7a59;    /* brilho quente do gradiente */
+  --accent-ink: #ffffff;
+  --link: #ff8a98;
+  --glass-blur: 18px;
+  --t0: #ff2e48; --t05: #ff5a4a; --t1: #ff8159; --t15: #f0a27f; --t2: #d6a8ae; --t3: #ad929b; --t4: #877a83; --t5: #5f5960;
   --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #f3f1ea; --bg-2: #e9e6dc; --panel: #ffffff; --line: #d6d1c1; --fg: #1b1f33; --muted: #5d6280;
-    --accent: #9a6a10; --accent-ink: #fff8e6; --link: #2f5fc9;
-    --t0: #c93b3b; --t05: #c7621c; --t1: #a77a12; --t15: #5d8a17; --t2: #1d8a66; --t3: #2a6fb0; --t4: #5a52c2; --t5: #6b6f85;
-    color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
-  --bg: #f3f1ea; --bg-2: #e9e6dc; --panel: #ffffff; --line: #d6d1c1; --fg: #1b1f33; --muted: #5d6280;
-  --accent: #9a6a10; --accent-ink: #fff8e6; --link: #2f5fc9;
-  --t0: #c93b3b; --t05: #c7621c; --t1: #a77a12; --t15: #5d8a17; --t2: #1d8a66; --t3: #2a6fb0; --t4: #5a52c2; --t5: #6b6f85;
-  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -149,9 +138,57 @@ section.view[hidden] { display: none !important; }
 .refs a:hover { border-color: var(--accent); }
 footer { color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-block: 16px; }
 @media (prefers-reduced-motion: no-preference) { .face img { transition: border-color .15s; } }
+
+/* ===== Camada glass (preto + vermelho) ===== */
+body { background: var(--bg); position: relative; min-height: 100vh; overflow-x: hidden; }
+.orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.glow { position: absolute; width: 90vw; height: 70vh; left: 5vw; top: -20vh; background: radial-gradient(closest-side, rgba(255,46,72,.13), transparent); filter: blur(40px); }
+header.top, main, footer { position: relative; z-index: 1; }
+
+.glass, .box, .tier, header.top, .hero-card, .filters input, .filters select, .patch, nav.tabs {
+  background: var(--panel);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 20px 50px -20px rgba(0,0,0,.8);
+}
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; border-width: 0 0 1px; background: rgba(8, 6, 8, .55); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: #050507; }
+.brand h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.patch { color: var(--fg); border-color: rgba(255,46,72,.5); border-radius: 999px; padding: 7px 14px; }
+nav.tabs { display: inline-flex; border-radius: 999px; padding: 4px; margin-bottom: 12px; }
+nav.tabs button { border-radius: 999px; border-bottom: 0; padding: 9px 18px; }
+nav.tabs button[aria-selected="true"] { color: #fff; background: linear-gradient(90deg, var(--accent), #c40f2a); box-shadow: 0 6px 20px -6px rgba(255,46,72,.7); }
+
+.box { border-radius: 18px; }
+.tier { border-radius: 18px; overflow: hidden; margin-bottom: 14px; }
+.tier .badge { background: linear-gradient(160deg, var(--tc), color-mix(in srgb, var(--tc) 45%, #000)); color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.lane { border-left-color: var(--line); }
+.face img { border-radius: 14px; background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.08); }
+.face:hover img, .face:focus-visible img { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 8px 24px -8px rgba(255,46,72,.8); }
+.banner .faces img { border-color: rgba(255,46,72,.45); box-shadow: 0 0 16px -4px rgba(255,46,72,.6); }
+.label { color: #c98a92; }
+.banner .ph, .rank li:first-child .n, .prio .op { color: var(--accent); }
+
+.filters input, .filters select { border-radius: 999px; padding: 10px 16px; color: var(--fg); }
+.filters select option { background: #120a0d; color: var(--fg); }
+.roster .tierchip, .chip.tierc { color: #fff; }
+.hero-card { border-radius: 22px; }
+.hero-card .art { background: radial-gradient(circle at 50% 30%, rgba(255,46,72,.25), transparent 70%); }
+.hero-card a { display: inline-block; text-align: center; text-decoration: none; color: #fff; font: 600 14px/1 var(--display); padding: 12px 18px; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #b80d27); box-shadow: 0 10px 24px -10px rgba(255,46,72,.9); }
+.chip { border-radius: 999px; background: rgba(255,255,255,.05); }
+.rank img { border-radius: 10px; background: rgba(255,255,255,.04); }
+.refs a.box:hover { border-color: rgba(255,46,72,.6); }
+footer { border-top-color: var(--line); background: rgba(5,5,7,.6); }
+.empty { border-radius: 18px; background: var(--panel); }
+#detail { scroll-margin-top: 150px; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .box, .tier, header.top, .hero-card { background: rgba(22, 14, 18, .92); }
+}
 </style>
 </head>
 <body>
+<div class="orbs" aria-hidden="true"><div class="glow"></div></div>
 <header class="top">
   <div class="wrap">
     <div class="brand">
