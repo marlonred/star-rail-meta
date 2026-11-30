@@ -1,0 +1,90 @@
+/* Cartaz ferroviário Art Déco: laca vinho, latão e marfim. O céu do palco usa a cor do elemento. */
+:root {
+  --lacquer: #22070e;
+  --lacquer-deep: #180409;
+  --line: #5b2a34;
+  --brass: #e2bd78;
+  --ivory: #f8eedd;
+  --muted: #cfb3a8;
+
+  --display: "Federo", "Gill Sans", "Optima", sans-serif;
+  --body: "Albert Sans", "Segoe UI", system-ui, sans-serif;
+
+  --gutter: clamp(1.125rem, 4vw, 4rem);
+  --bar-h: calc(3.75rem + env(safe-area-inset-top, 0px));
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: dark;
+}
+
+/* Cor do elemento: informa o elemento no palco e nos retratos. */
+[data-el] { --deep: #2b0c15; --mid: #7a2436; --glow: #f0b48a; }
+[data-el="Physical"] { --deep: #262c38; --mid: #66748a; --glow: #e6ebf2; }
+[data-el="Fire"] { --deep: #4a0b10; --mid: #b8321f; --glow: #ffb169; }
+[data-el="Ice"] { --deep: #0a2d4a; --mid: #2b7fae; --glow: #c9f1ff; }
+[data-el="Lightning"] { --deep: #2a104f; --mid: #7538b8; --glow: #ecc2ff; }
+[data-el="Wind"] { --deep: #06382f; --mid: #1f8467; --glow: #bff5d2; }
+[data-el="Quantum"] { --deep: #17154f; --mid: #4b46b8; --glow: #c3c4ff; }
+[data-el="Imaginary"] { --deep: #3a2806; --mid: #8a6210; --glow: #ffe89a; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; background: var(--lacquer); color: var(--ivory); font: 1rem/1.55 var(--body); font-variant-numeric: tabular-nums; overflow-x: clip; }
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; border-radius: 4px; }
+h1:focus, .view:focus { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.wrap {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+.skip { position: fixed; z-index: 20; left: 1rem; top: 1rem; padding: .75rem 1rem; border: 0; border-radius: 4px; background: var(--ivory); color: var(--lacquer); font: 600 1rem var(--body); }
+.skip:not(:focus) { clip-path: inset(50%); pointer-events: none; }
+
+.bar {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  height: var(--bar-h);
+  padding-top: env(safe-area-inset-top, 0px);
+  background: rgb(24 4 9 / .72);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 100%; }
+.brand { display: flex; align-items: center; gap: .625rem; font: 1.25rem/1 var(--display); text-decoration: none; white-space: nowrap; }
+.brand svg { flex: none; fill: var(--brass); }
+.bar nav { display: flex; gap: clamp(0rem, 1.5vw, 1.25rem); }
+.bar nav a { display: grid; align-items: center; min-height: 2.75rem; padding-inline: .625rem; color: var(--muted); font-size: .9375rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.bar nav a[aria-current] { color: var(--ivory); background: linear-gradient(var(--brass) 0 0) bottom / 100% 2px no-repeat; }
+
+.btn { display: inline-grid; place-items: center; min-height: 3rem; padding-inline: 1.5rem; border-radius: 4px; background: var(--brass); color: var(--lacquer-deep); font-weight: 650; text-decoration: none; }
+.quiet { display: inline-grid; align-items: center; min-height: 3rem; font-weight: 500; }
+.btn, .quiet, .brand, .bar nav a { transition: transform 160ms var(--ease-out); }
+.btn:active, .quiet:active, .brand:active, .bar nav a:active { transform: scale(.97); }
+
+footer { margin-top: clamp(4rem, 9vw, 8rem); padding-block: 2rem calc(2rem + env(safe-area-inset-bottom, 0px)); background: var(--lacquer-deep); color: var(--muted); font-size: .875rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 3rem; }
+
+@media (hover: hover) and (pointer: fine) {
+  .bar nav a:hover { color: var(--ivory); }
+  .btn:hover { background: var(--ivory); }
+}
+@media (max-width: 30rem) {
+  /* O nome continua disponível para leitores de tela; só a estrela aparece. */
+  .brand { gap: 0; min-width: 2.75rem; min-height: 2.75rem; font-size: 0; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .bar { background: var(--lacquer-deep); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .quiet:active, .brand:active, .bar nav a:active { transform: none; }
+}

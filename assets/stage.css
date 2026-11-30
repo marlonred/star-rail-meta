@@ -1,0 +1,180 @@
+/* O palco: trilhos que convergem para uma estrela no horizonte (--vx, --horizon). */
+.stage {
+  --vx: 69%;
+  --horizon: 66%;
+  --stage-h: clamp(40rem, 100svh, 60rem);
+  position: relative;
+  height: var(--stage-h);
+  margin-top: calc(var(--bar-h) * -1);
+  overflow: hidden; /* Safari anterior ao 16 */
+  overflow: clip;
+  isolation: isolate;
+}
+.stage[data-mode="build"] { --stage-h: clamp(36rem, 82svh, 50rem); }
+
+/* ---------- Céu ---------- */
+.sky { position: absolute; inset: 0 0 calc(100% - var(--horizon)); overflow: hidden; background: var(--lacquer-deep); }
+.sky-layer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--deep), transparent 55%), radial-gradient(ellipse 62% 105% at var(--vx) 100%, var(--glow), var(--mid) 42%, transparent 100%), var(--deep);
+}
+/* Raios com uma borda nítida e outra esfumada, como aerógrafo. */
+.sky-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(from -90deg at var(--vx) 100%, rgb(255 255 255 / .2) 0deg, transparent 11.25deg);
+  -webkit-mask-image: radial-gradient(circle at var(--vx) 100%, #000 10%, transparent 85%);
+  mask-image: radial-gradient(circle at var(--vx) 100%, #000 10%, transparent 85%);
+}
+/* A estrela: metade dela nasce acima do horizonte. */
+.sky-layer::after {
+  content: "";
+  position: absolute;
+  left: var(--vx);
+  top: 100%;
+  width: min(96vw, 90rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, #fff, var(--glow) 35%, transparent);
+  clip-path: polygon(50% 0, 51.2% 48.8%, 100% 50%, 51.2% 51.2%, 50% 100%, 48.8% 51.2%, 0 50%, 48.8% 48.8%);
+}
+/* Granulado de impressão, estático. */
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: .3;
+  mix-blend-mode: soft-light;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Trilhos ---------- */
+.ground {
+  position: absolute;
+  inset: var(--horizon) 0 2px; /* termina sob a faixa de .stage::after */
+  overflow: hidden;
+  background: linear-gradient(var(--lacquer-deep), var(--lacquer) 85%);
+  perspective: 260px;
+  perspective-origin: var(--vx) 0;
+}
+.ground::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 30%, var(--lacquer) 96%); }
+.bed {
+  position: absolute;
+  left: var(--vx);
+  bottom: 0;
+  width: 640px;
+  height: 2700px;
+  margin-left: -320px;
+  overflow: hidden;
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+}
+.bed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 88px, var(--brass) 88px 106px, transparent 106px 534px, var(--brass) 534px 552px, transparent 552px);
+}
+/* 1080px = 6 períodos de 180px. stage.js usa os mesmos valores. */
+.sleepers { position: absolute; inset: -1080px 0 0; background: repeating-linear-gradient(#6b3038 0 54px, transparent 54px 180px); }
+
+/* ---------- Arte e texto ---------- */
+.stage-art {
+  --size: min(calc(var(--stage-h) * 1.08), 72vw);
+  position: absolute;
+  left: calc(var(--vx) - var(--size) / 2);
+  top: calc(50% - var(--size) / 2 + 1rem);
+  width: var(--size);
+  height: var(--size);
+  pointer-events: none;
+}
+.stage[data-mode="build"] .stage-art { --size: min(calc(var(--stage-h) * .98), 72vw); }
+.stage-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 70%; }
+.stage-art img.small { inset: 22%; width: 56%; height: 56%; }
+
+/* Dissolve a base da arte na laca, para ela não terminar em um corte reto. */
+.stage::after { content: ""; position: absolute; inset: auto 0 -1px; height: 18%; background: linear-gradient(transparent, var(--lacquer) 92%); pointer-events: none; }
+
+.stage-body { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; padding-top: calc(var(--bar-h) + 1rem); padding-bottom: 1.75rem; }
+.stage-copy { margin-block: auto; max-width: 46%; }
+.stage-copy h1 { font-size: clamp(4.5rem, 11vw, 11rem); line-height: .88; letter-spacing: -.025em; }
+.stage-copy h1[data-len="m"] { font-size: clamp(3.5rem, 7.6vw, 7.75rem); line-height: .92; }
+.stage-copy h1[data-len="l"] { font-size: clamp(2.75rem, 5.4vw, 5.5rem); line-height: .96; letter-spacing: -.015em; }
+.facts { margin-top: 1.25rem; font-size: 1.125rem; }
+.ranks { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin-top: .75rem; }
+.ranks li { display: flex; align-items: baseline; gap: .5rem; }
+.ranks b { font: 400 2rem/1.2 var(--display); }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; }
+
+/* ---------- Estações: personagens nos banners ---------- */
+.stations { display: flex; gap: clamp(2rem, 5vw, 5rem); }
+.phase { flex: none; }
+.phase p { margin-bottom: .75rem; font-size: .875rem; white-space: nowrap; }
+.phase p b { margin-right: .5rem; color: var(--brass); font: 400 1.125rem/1 var(--display); }
+.stops { position: relative; display: flex; gap: .75rem; padding-bottom: .75rem; }
+.stops::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--brass); }
+.stop {
+  position: relative;
+  width: 3.75rem;
+  height: 4.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 1.875rem 1.875rem 4px 4px;
+  background: var(--mid);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+.stop img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.stop::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: -1.0625rem;
+  width: .75rem;
+  height: .75rem;
+  translate: -50% 0;
+  border: 2px solid var(--brass);
+  border-radius: 50%;
+  background: var(--lacquer);
+}
+.stop[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--lacquer), 0 0 0 4px var(--brass); }
+.stop[aria-pressed="true"]::after { background: var(--brass); }
+.stop:active { transform: scale(.97); }
+
+@media (max-width: 50rem) {
+  .stage { --vx: 50%; --horizon: 46%; --stage-h: max(44rem, 100svh); }
+  .stage[data-mode="build"] { --stage-h: 39rem; }
+  /* Aqui o texto fica sobre a base da arte: ela some antes dele, e os trilhos continuam visíveis. */
+  .stage .stage-art, .stage[data-mode="build"] .stage-art {
+    --size: min(128vw, 36rem);
+    top: calc(var(--horizon) - var(--size) * .64);
+    -webkit-mask-image: linear-gradient(#000 58%, transparent 84%);
+    mask-image: linear-gradient(#000 58%, transparent 84%);
+  }
+  .bed { opacity: .5; }
+  .ground::after { background: linear-gradient(transparent, var(--lacquer) 62%); }
+  .stage-body { padding-bottom: 1.25rem; }
+  .stage-copy { max-width: none; margin-block: auto 1.5rem; }
+  .stage[data-mode="build"] .stage-copy { margin-bottom: 0; }
+  .stage-copy h1 { font-size: clamp(4rem, 22vw, 6.5rem); }
+  .stage-copy h1[data-len="m"] { font-size: clamp(2.75rem, 13vw, 4.5rem); }
+  .stage-copy h1[data-len="l"] { font-size: clamp(2.25rem, 10vw, 3.5rem); }
+  .facts { margin-top: .75rem; font-size: 1rem; }
+  .ranks { margin-top: .25rem; }
+  .ranks b { font-size: 1.5rem; }
+  .actions { margin-top: .75rem; }
+  .stations {
+    margin-inline: calc(var(--gutter) * -1);
+    padding: .25rem var(--gutter) .375rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stop:active { transform: none; }
+}

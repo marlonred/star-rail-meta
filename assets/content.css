@@ -1,0 +1,138 @@
+/* Conteúdo abaixo do palco: tier list, notas do patch, builds e fontes. */
+.view { padding-top: clamp(3rem, 6vw, 5.5rem); }
+.view.page { padding-top: clamp(2rem, 5vw, 4rem); }
+.page h1 { font-size: clamp(3.5rem, 9vw, 7.5rem); line-height: .95; letter-spacing: -.02em; }
+.section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 3rem; margin-bottom: 1.5rem; }
+.section-head h2 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -.01em; }
+.section-head p { max-width: 42ch; color: var(--muted); }
+
+/* ---------- Tier list: retrato e número acompanham a importância do tier ---------- */
+.tiers { --face: 4.75rem; --num: 3rem; --cols: minmax(0, 3fr) minmax(0, 2.4fr) minmax(0, 1.5fr) minmax(0, 1.5fr); --name-col: clamp(7rem, 15vw, 14rem); }
+.role-head, .tier { display: grid; grid-template-columns: var(--name-col) minmax(0, 1fr); }
+.role-head { position: sticky; z-index: 5; top: var(--bar-h); padding-block: .75rem; background: var(--lacquer); color: var(--brass); font-weight: 500; }
+.role-head div, .lanes { display: grid; grid-template-columns: var(--cols); gap: clamp(1rem, 2.5vw, 2.5rem); }
+.role-head div { grid-column: 2; }
+.tier { padding-block: clamp(1.25rem, 2.5vw, 2.25rem); border-top: 1px solid var(--line); }
+.tier h3 { position: sticky; top: calc(var(--bar-h) + 4rem); align-self: start; font-size: var(--num); line-height: .85; letter-spacing: -.03em; }
+.tier[data-rank="0"] { --num: clamp(4.5rem, 11vw, 10rem); --face: clamp(5.5rem, 7vw, 6.5rem); }
+.tier[data-rank="0"] h3 { color: var(--brass); }
+.tier[data-rank="1"] { --num: clamp(3.25rem, 6.4vw, 5.75rem); --face: 5.25rem; }
+.tier[data-rank="2"] { --num: clamp(2.75rem, 5vw, 4.5rem); --face: 5rem; }
+.tier[data-rank="3"] { --num: clamp(2.5rem, 4.2vw, 3.75rem); --face: 4.75rem; }
+.tier.minor { --num: 1.75rem; padding-block: 1rem; }
+.tier.minor h3 { color: var(--muted); line-height: 1.3; letter-spacing: 0; }
+.lane { position: relative; }
+.lane h4 { margin-bottom: .625rem; color: var(--brass); font-size: .875rem; font-weight: 500; }
+.faces { display: flex; flex-wrap: wrap; gap: 1rem .875rem; }
+.minor-note { padding-block: 2.5rem 1rem; color: var(--muted); }
+
+.face { display: block; width: var(--face); color: var(--ivory); font-size: .8125rem; line-height: 1.25; text-decoration: none; transition: transform 160ms var(--ease-out); }
+.face:active { transform: scale(.97); }
+.face .pic { display: block; overflow: hidden; margin-bottom: .5rem; border-radius: 4px; background: linear-gradient(var(--mid), var(--deep)); }
+.face img { width: 100%; height: auto; transition: transform 250ms var(--ease-out); }
+.face.tall .pic { border-radius: 999px 999px 4px 4px; }
+.face.tall img { aspect-ratio: 374 / 512; object-fit: cover; }
+.face .name, .face small { display: block; overflow-wrap: anywhere; }
+.face small { color: var(--brass); font-size: .8125rem; }
+
+.mini { display: inline-flex; align-items: center; gap: .5rem; min-height: 2rem; color: var(--muted); font-size: .875rem; line-height: 1.2; text-decoration: none; }
+.mini img { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; }
+.tier.minor .faces { gap: .25rem 1.25rem; }
+
+/* ---------- Notas do patch ---------- */
+.dispatch { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 7vw, 7rem); margin-top: clamp(4rem, 9vw, 8rem); }
+.dispatch h2 { grid-column: 1 / -1; font-size: clamp(2.25rem, 5.5vw, 4.75rem); line-height: 1; letter-spacing: -.02em; }
+.dispatch .summary { max-width: 38ch; font-size: clamp(1.125rem, 1.7vw, 1.4375rem); line-height: 1.5; }
+.dispatch h3 { margin-bottom: .75rem; color: var(--brass); font-size: 1.375rem; }
+.dispatch li { max-width: 60ch; padding-block: .75rem; border-top: 1px solid var(--line); }
+.dispatch ul + h3 { margin-top: 2rem; }
+
+/* ---------- Build ---------- */
+.build { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 7vw, 7rem); align-items: start; }
+.build h2 { margin-bottom: 1rem; font-size: clamp(1.625rem, 2.6vw, 2.25rem); line-height: 1.1; }
+.build .stack { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+.gear li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding-block: .625rem; border-top: 1px solid var(--line); }
+.gear img { width: 3rem; height: 3rem; margin-inline: auto; object-fit: contain; }
+.gear small { display: block; color: var(--muted); font-size: .875rem; }
+.gear .rank, .gear .pct { color: var(--muted); }
+.gear li:first-child { grid-template-columns: 6rem minmax(0, 1fr) auto; padding-block: 1rem; font-size: 1.25rem; line-height: 1.3; }
+.gear li:first-child img { width: 6rem; height: 6rem; }
+.gear li:first-child .pct { color: var(--brass); font: 400 1.75rem/1 var(--display); }
+.slots div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding-block: .75rem; border-top: 1px solid var(--line); }
+.slots dt { color: var(--muted); }
+.slots dd, .chain { font-weight: 550; }
+.chain { font-size: 1.125rem; line-height: 1.7; }
+.op { padding-inline: .2em; color: var(--brass); }
+
+.teams { grid-column: 1 / -1; }
+.teams > ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.25rem, 3vw, 3rem); }
+/* Cada time é uma composição de vagões engatados. */
+.train { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+.train .face { width: auto; }
+.train .face .pic { border-radius: 0; }
+.train li:first-child .pic { border-radius: 2.5rem 0 0 4px; }
+.train li:last-child .pic { border-radius: 0 4px 4px 0; }
+.updated { grid-column: 1 / -1; color: var(--muted); }
+.empty { max-width: 52ch; font-size: 1.25rem; }
+
+/* ---------- Lista de builds ---------- */
+.filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto; gap: 1rem 1.25rem; align-items: end; margin-block: 2rem 2.5rem; }
+.filters label { display: grid; gap: .375rem; color: var(--muted); font-size: .875rem; }
+.filters input, .filters select { width: 100%; min-height: 3rem; padding-inline: .875rem; border: 1px solid #94636a; border-radius: 4px; background: var(--lacquer-deep); color: var(--ivory); font: 1rem var(--body); }
+.filters input::placeholder { color: var(--muted); opacity: 1; }
+.filters p { padding-bottom: .75rem; color: var(--muted); white-space: nowrap; }
+.roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 2rem 1.25rem; }
+.roster .face { width: auto; font-size: .9375rem; }
+.roster .none { grid-column: 1 / -1; font-size: 1.25rem; }
+
+/* ---------- Fontes ---------- */
+.lead { max-width: 60ch; margin-block: 1.5rem 3rem; font-size: 1.125rem; }
+.refs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 6vw, 6rem); }
+.refs a { display: block; padding-block: 1rem; border-top: 1px solid var(--line); text-decoration: none; }
+.refs b { display: block; font-weight: 600; }
+.refs small { color: var(--muted); font-size: .9375rem; }
+
+@media (hover: hover) and (pointer: fine) {
+  .face:hover .name, .mini:hover, .refs a:hover b { text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: .25em; }
+  .mini:hover { color: var(--ivory); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .face.tall:hover img { transform: scale(1.04); }
+}
+@media (min-width: 50.01rem) {
+  .build .stack + .stack { position: sticky; top: calc(var(--bar-h) + 2rem); }
+  /* O cabeçalho fixo já mostra as funções; aqui elas ficam só para leitores de tela. */
+  .lane h4 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 64rem) {
+  .teams > ol { grid-template-columns: minmax(0, 30rem); }
+}
+@media (max-width: 50rem) {
+  .role-head { display: none; }
+  .tier { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .tier h3 { position: static; }
+  /* As duas funções maiores ocupam a linha; as duas menores dividem uma. */
+  .lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem .875rem; }
+  .lane:nth-child(-n+2) { grid-column: 1 / -1; }
+  .lane:empty { display: none; }
+  .tier .face { font-size: .75rem; }
+  .tier:not(.minor) { --face: min((100vw - 2 * var(--gutter) - 2.75rem) / 4, 6.5rem); }
+  .tier[data-rank="0"] { --num: 6rem; }
+  #view-build { padding-top: 1.5rem; }
+  .tier.minor .lanes { gap: .5rem .875rem; }
+  .tier.minor .faces { gap: 0 1.25rem; }
+  .tier.minor .lane h4 { margin-bottom: .125rem; }
+  .mini { min-height: 2.75rem; }
+  .dispatch, .build, .refs { grid-template-columns: minmax(0, 1fr); }
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters label:first-child, .filters p { grid-column: 1 / -1; }
+  .filters p { padding: 0; }
+  .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem .875rem; }
+  .gear li:first-child { grid-template-columns: 4.5rem minmax(0, 1fr) auto; font-size: 1.125rem; }
+  .gear li:first-child img { width: 4.5rem; height: 4.5rem; }
+  .gear li:first-child .pct { font-size: 1.375rem; }
+  .slots div { grid-template-columns: 7.5rem minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .face:active { transform: none; }
+}

@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 $env:Path = 'C:\Program Files\Git\cmd;C:\Program Files\GitHub CLI;' + $env:Path
 Set-Location (Split-Path -Parent $PSScriptRoot)
-git add data.js news.js index.html tools README.md
+git add data.js news.js index.html assets tests tools README.md
 $changes = git diff --cached --name-only
 if (-not $changes) { Write-Output 'Nada mudou; nada a publicar.'; exit 0 }
 $msg = 'Atualização diária ' + (Get-Date -Format 'yyyy-MM-dd')

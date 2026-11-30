@@ -4,395 +4,95 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Star Rail Meta</title>
+<meta name="description" content="Tier list, builds e times de Honkai: Star Rail em português, atualizados todos os dias com dados do Prydwen.">
+<meta property="og:title" content="Star Rail Meta">
+<meta property="og:description" content="Tier list, builds e times de Honkai: Star Rail em português, atualizados todos os dias.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marlonred.github.io/star-rail-meta/">
+<meta name="theme-color" content="#22070e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2322070e'/%3E%3Cpath d='M16 3l2.6 10.4L29 16l-10.4 2.6L16 29l-2.6-10.4L3 16l10.4-2.6z' fill='%23e2bd78'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.prydwen.gg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
-<style>
-/* Layout: faixa do patch no topo, abas, e uma "plataforma de trem" por tier — cada tier é um trilho com vagões por função. */
-/* Visual: preto profundo + vermelho, painéis de vidro fosco sobre esferas de luz desfocadas. Tema escuro único, por escolha. */
-:root {
-  --bg: #050507;
-  --bg-2: rgba(255, 255, 255, 0.05);
-  --panel: rgba(22, 14, 18, 0.55);
-  --line: rgba(255, 255, 255, 0.10);
-  --fg: #f5eff0;
-  --muted: #a8999c;
-  --accent: #ff2e48;      /* vermelho principal */
-  --accent-2: #ff7a59;    /* brilho quente do gradiente */
-  --accent-ink: #ffffff;
-  --link: #ff8a98;
-  --glass-blur: 18px;
-  --t0: #ff2e48; --t05: #ff5a4a; --t1: #ff8159; --t15: #f0a27f; --t2: #d6a8ae; --t3: #ad929b; --t4: #877a83; --t5: #5f5960;
-  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
-  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); }
-a { color: var(--link); }
-img { max-width: 100%; }
-.wrap { max-width: 1240px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: .01em; }
-.label { font: 600 11px/1 var(--display); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
-
-/* topo */
-header.top { border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--bg-2), var(--bg)); }
-.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-block: 18px 14px; }
-.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.brand h1 { font-size: 28px; font-weight: 700; }
-.brand h1 span { color: var(--accent); }
-.patch { font: 600 13px/1 var(--display); padding: 6px 10px; border: 1px solid var(--accent); color: var(--accent); border-radius: 3px; }
-.stamp { margin-left: auto; color: var(--muted); font-size: 13px; text-align: right; }
-.stamp b { color: var(--fg); font-weight: 600; }
-nav.tabs { display: flex; gap: 4px; overflow-x: auto; }
-nav.tabs button { font: 600 14px/1 var(--display); letter-spacing: .04em; background: none; border: 0; color: var(--muted); padding: 12px 14px; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
-nav.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
-nav.tabs button:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-main { padding-block: 24px 64px; }
-section.view[hidden] { display: none !important; }
-
-/* faixa do patch */
-.news { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; margin-bottom: 28px; }
-@media (max-width: 860px) { .news { grid-template-columns: 1fr; } }
-.box { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; min-width: 0; }
-.box h2 { font-size: 18px; margin-bottom: 8px; }
-.banners { display: grid; gap: 12px; }
-.banner { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.banner .ph { font: 600 12px/1.2 var(--display); color: var(--accent); min-width: 86px; }
-.banner .faces { display: flex; gap: 6px; }
-.banner .faces img { width: 44px; height: 44px; border-radius: 50%; background: var(--bg-2); border: 1px solid var(--line); object-fit: cover; }
-.consensus { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
-.consensus li + li { margin-top: 4px; }
-
-/* tier list */
-.tl-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-.tl-head p { margin: 4px 0 0; color: var(--muted); max-width: 65ch; }
-.tier { display: grid; grid-template-columns: 74px minmax(0, 1fr); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-bottom: 10px; background: var(--panel); }
-.tier .badge { display: grid; place-items: center; font: 700 22px/1 var(--display); color: var(--bg); background: var(--tc); }
-.tier .lanes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.lane { padding: 10px; border-left: 1px solid var(--line); min-width: 0; }
-.lane:first-child { border-left: 0; }
-.lane .label { margin-bottom: 8px; }
-.faces-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-.face { all: unset; cursor: pointer; width: 64px; text-align: center; }
-.face img { width: 64px; height: 64px; border-radius: 6px; background: var(--bg-2); border: 1px solid var(--line); object-fit: cover; display: block; }
-.face span { display: block; font-size: 11px; line-height: 1.2; margin-top: 4px; color: var(--muted); overflow-wrap: anywhere; }
-.face:hover img, .face:focus-visible img { border-color: var(--accent); }
-.face:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-.face.nob span::after { content: ""; }
-@media (max-width: 760px) {
-  .tier { grid-template-columns: 52px minmax(0, 1fr); }
-  .tier .lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lane:nth-child(3) { border-left: 0; }
-  .lane:nth-child(n+3) { border-top: 1px solid var(--line); }
-}
-
-/* builds */
-.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-.filters input, .filters select { font: 14px var(--body); background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; min-width: 0; }
-.filters input { flex: 1 1 220px; }
-.roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-bottom: 24px; }
-.roster .face { width: auto; }
-.roster .face img { width: 100%; height: auto; aspect-ratio: 1; }
-.roster .tierchip { display: inline-block; font: 700 10px/1 var(--display); padding: 2px 5px; border-radius: 3px; background: var(--tc); color: var(--bg); margin-top: 4px; }
-
-.detail { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; }
-@media (max-width: 860px) { .detail { grid-template-columns: 1fr; } }
-.hero-card { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); align-self: start; }
-.hero-card .art { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; object-position: top; display: block; background: var(--bg-2); }
-.hero-card .meta { padding: 14px 16px; display: grid; gap: 8px; }
-.hero-card h2 { font-size: 24px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font: 600 12px/1 var(--display); padding: 5px 8px; border-radius: 3px; border: 1px solid var(--line); color: var(--fg); }
-.chip.tierc { background: var(--tc); color: var(--bg); border-color: transparent; }
-.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
-.rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.rank li { display: grid; grid-template-columns: 22px 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
-.rank .n { font: 600 13px var(--mono); color: var(--muted); text-align: right; }
-.rank img { width: 44px; height: 44px; object-fit: contain; background: var(--bg-2); border-radius: 4px; }
-.rank .nm { min-width: 0; }
-.rank .nm b { font-weight: 600; }
-.rank .nm small { display: block; color: var(--muted); font-size: 12px; }
-.rank .pct { font: 500 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
-.rank li:first-child .n { color: var(--accent); }
-.stats { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; }
-.stats dt { color: var(--muted); font-size: 13px; }
-.stats dd { margin: 0; font-weight: 500; }
-.prio { font-weight: 500; }
-.prio .op { color: var(--accent); font-family: var(--mono); padding: 0 4px; }
-.teams { display: grid; gap: 10px; }
-.team { display: flex; gap: 8px; flex-wrap: wrap; }
-.team .face { width: 58px; }
-.team .face img { width: 58px; height: 58px; }
-.empty { color: var(--muted); padding: 24px; text-align: center; border: 1px dashed var(--line); border-radius: 6px; }
-
-/* fontes */
-.refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-.refs a { display: block; text-decoration: none; }
-.refs a b { color: var(--fg); display: block; }
-.refs a small { color: var(--muted); }
-.refs a:hover { border-color: var(--accent); }
-footer { color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-block: 16px; }
-@media (prefers-reduced-motion: no-preference) { .face img { transition: border-color .15s; } }
-
-/* ===== Camada glass (preto + vermelho) ===== */
-body { background: var(--bg); position: relative; min-height: 100vh; overflow-x: hidden; }
-.orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.glow { position: absolute; width: 90vw; height: 70vh; left: 5vw; top: -20vh; background: radial-gradient(closest-side, rgba(255,46,72,.13), transparent); filter: blur(40px); }
-header.top, main, footer { position: relative; z-index: 1; }
-
-.glass, .box, .tier, header.top, .hero-card, .filters input, .filters select, .patch, nav.tabs {
-  background: var(--panel);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  border: 1px solid var(--line);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 20px 50px -20px rgba(0,0,0,.8);
-}
-header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; border-width: 0 0 1px; background: rgba(8, 6, 8, .55); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: #050507; }
-.brand h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.patch { color: var(--fg); border-color: rgba(255,46,72,.5); border-radius: 999px; padding: 7px 14px; }
-nav.tabs { display: inline-flex; border-radius: 999px; padding: 4px; margin-bottom: 12px; }
-nav.tabs button { border-radius: 999px; border-bottom: 0; padding: 9px 18px; }
-nav.tabs button[aria-selected="true"] { color: #fff; background: linear-gradient(90deg, var(--accent), #c40f2a); box-shadow: 0 6px 20px -6px rgba(255,46,72,.7); }
-
-.box { border-radius: 18px; }
-.tier { border-radius: 18px; overflow: hidden; margin-bottom: 14px; }
-.tier .badge { background: linear-gradient(160deg, var(--tc), color-mix(in srgb, var(--tc) 45%, #000)); color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
-.lane { border-left-color: var(--line); }
-.face img { border-radius: 14px; background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.08); }
-.face:hover img, .face:focus-visible img { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 8px 24px -8px rgba(255,46,72,.8); }
-.banner .faces img { border-color: rgba(255,46,72,.45); box-shadow: 0 0 16px -4px rgba(255,46,72,.6); }
-.label { color: #c98a92; }
-.banner .ph, .rank li:first-child .n, .prio .op { color: var(--accent); }
-
-.filters input, .filters select { border-radius: 999px; padding: 10px 16px; color: var(--fg); }
-.filters select option { background: #120a0d; color: var(--fg); }
-.roster .tierchip, .chip.tierc { color: #fff; }
-.hero-card { border-radius: 22px; }
-.hero-card .art { background: radial-gradient(circle at 50% 30%, rgba(255,46,72,.25), transparent 70%); }
-.hero-card a { display: inline-block; text-align: center; text-decoration: none; color: #fff; font: 600 14px/1 var(--display); padding: 12px 18px; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #b80d27); box-shadow: 0 10px 24px -10px rgba(255,46,72,.9); }
-.chip { border-radius: 999px; background: rgba(255,255,255,.05); }
-.rank img { border-radius: 10px; background: rgba(255,255,255,.04); }
-.refs a.box:hover { border-color: rgba(255,46,72,.6); }
-footer { border-top-color: var(--line); background: rgba(5,5,7,.6); }
-.empty { border-radius: 18px; background: var(--panel); }
-#detail { scroll-margin-top: 150px; }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .box, .tier, header.top, .hero-card { background: rgba(22, 14, 18, .92); }
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&family=Federo&display=swap">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/stage.css">
+<link rel="stylesheet" href="assets/content.css">
 </head>
 <body>
-<div class="orbs" aria-hidden="true"><div class="glow"></div></div>
-<header class="top">
+<button class="skip" id="skip" type="button">Pular para o conteúdo</button>
+
+<header class="bar">
   <div class="wrap">
-    <div class="brand">
-      <h1>Star Rail <span>Meta</span></h1>
-      <span class="patch" id="patch">Versão —</span>
-    </div>
-    <div class="stamp" id="stamp">carregando…</div>
-  </div>
-  <div class="wrap">
-    <nav class="tabs" role="tablist" aria-label="Seções">
-      <button role="tab" id="tab-tier" data-view="tier" aria-selected="true">Tier List</button>
-      <button role="tab" id="tab-builds" data-view="builds" aria-selected="false">Builds</button>
-      <button role="tab" id="tab-fontes" data-view="fontes" aria-selected="false">Fontes</button>
+    <a class="brand" href="#tier">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
+      Star Rail Meta
+    </a>
+    <nav aria-label="Seções">
+      <a href="#tier" data-nav="tier">Tier list</a>
+      <a href="#builds" data-nav="builds">Builds</a>
+      <a href="#fontes" data-nav="fontes">Fontes</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="view" id="view-tier">
-    <div class="news" id="news"></div>
-    <div class="tl-head">
-      <div>
-        <h2>Tier List — Memory of Chaos</h2>
-        <p>Ordem alfabética dentro de cada tier. Clique em um personagem para ver a build completa. Personagens 4★ avaliados em E6, 5★ em E0.</p>
-      </div>
-      <span class="label" id="tl-date"></span>
+<main>
+  <p class="sr-only" id="announce" role="status"></p>
+  <!-- O palco é um elemento só, usado na home e nas builds: trocar de personagem é viajar nele. -->
+  <section class="stage" id="stage" aria-labelledby="stage-name">
+    <div class="sky" id="sky" aria-hidden="true"></div>
+    <div class="ground" aria-hidden="true">
+      <div class="bed"><div class="sleepers" id="sleepers"></div></div>
     </div>
-    <div id="tiers"></div>
+    <div class="stage-art" id="art" aria-hidden="true"></div>
+    <div class="wrap stage-body">
+      <div class="stage-copy" id="copy"><h1 id="stage-name" tabindex="-1">Star Rail Meta</h1></div>
+      <div class="stations" id="stations" role="group" aria-label="Personagens nos banners"></div>
+    </div>
   </section>
 
-  <section class="view" id="view-builds" hidden>
-    <div class="filters">
-      <input id="q" type="search" placeholder="Buscar personagem…" aria-label="Buscar personagem">
-      <select id="f-el" aria-label="Elemento"><option value="">Todos os elementos</option></select>
-      <select id="f-path" aria-label="Caminho"><option value="">Todos os caminhos</option></select>
+  <section class="view wrap" id="view-tier" tabindex="-1" aria-labelledby="tier-title" hidden>
+    <div class="section-head">
+      <h2 id="tier-title">Tier list, Memory of Chaos</h2>
+      <p>Ordem alfabética dentro de cada tier. Personagens 4★ avaliados em E6, 5★ em E0.</p>
     </div>
-    <div class="roster" id="roster"></div>
+    <div class="tiers" id="tiers"></div>
+    <div class="dispatch" id="news"></div>
+  </section>
+
+  <section class="view wrap" id="view-build" tabindex="-1" aria-labelledby="stage-name" hidden>
     <div id="detail"></div>
   </section>
 
-  <section class="view" id="view-fontes" hidden>
-    <h2 style="margin-bottom:12px">Fontes e referências</h2>
-    <div class="refs" id="refs"></div>
-    <p style="color:var(--muted);max-width:65ch;margin-top:20px">Tiers, cones de luz, relíquias, status e times vêm do Prydwen.gg (modo Memory of Chaos). As imagens são carregadas do CDN do Prydwen. As porcentagens mostram o desempenho relativo de cada opção segundo os cálculos deles, quando disponíveis. Os dados são coletados uma vez por dia por uma tarefa agendada.</p>
+  <section class="view wrap page" id="view-builds" tabindex="-1" aria-labelledby="builds-title" hidden>
+    <h1 id="builds-title" tabindex="-1">Builds</h1>
+    <div class="filters">
+      <label>Nome<input id="q" type="search" autocomplete="off" placeholder="Ex.: Acheron"></label>
+      <label>Elemento<select id="f-el"><option value="">Todos</option></select></label>
+      <label>Caminho<select id="f-path"><option value="">Todos</option></select></label>
+      <p id="count" role="status"></p>
+    </div>
+    <ul class="roster" id="roster"></ul>
+  </section>
+
+  <section class="view wrap page" id="view-fontes" tabindex="-1" aria-labelledby="fontes-title" hidden>
+    <h1 id="fontes-title" tabindex="-1">Fontes</h1>
+    <p class="lead">Tiers, cones de luz, relíquias, status e times vêm do Prydwen.gg, no modo Memory of Chaos. As porcentagens mostram o desempenho relativo de cada opção segundo os cálculos deles, quando disponíveis. Os dados são coletados uma vez por dia.</p>
+    <ul class="refs" id="refs"></ul>
   </section>
 </main>
-<footer><div class="wrap" id="foot"></div></footer>
+
+<footer>
+  <div class="wrap">
+    <p id="stamp">Carregando dados…</p>
+    <p id="foot"></p>
+  </div>
+</footer>
 
 <script src="data.js"></script>
 <script src="news.js"></script>
-<script>
-(() => {
-  const D = window.HSR_DATA, N = window.HSR_NEWS || {};
-  const $ = (s, el = document) => el.querySelector(s);
-  if (!D) { $('#stamp').textContent = 'data.js não encontrado — rode a atualização.'; return; }
-  const IMG = D.imgBase;
-  const TIER_COLOR = { 'T0': '--t0', 'T0.5': '--t05', 'T1': '--t1', 'T1.5': '--t15', 'T2': '--t2', 'T3': '--t3', 'T4': '--t4', 'T5': '--t5' };
-  const ROLE_PT = { 'DPS': 'DPS', 'SUPPORT DPS': 'DPS de suporte', 'AMPLIFIER': 'Amplificador', 'SUSTAIN': 'Sustentação' };
-  const EL_PT = { Physical: 'Físico', Fire: 'Fogo', Ice: 'Gelo', Lightning: 'Raio', Wind: 'Vento', Quantum: 'Quântico', Imaginary: 'Imaginário' };
-  const SLOT_PT = { 'Body': 'Corpo', 'Feet': 'Pés', 'Planar Sphere': 'Esfera Planar', 'Link Rope': 'Corda de Ligação' };
-  const STAT_PT = [
-    [/CRIT Rate|CRIT RATE%?|Crit Rate/g, 'Taxa CRIT'], [/CRIT DMG%?|Crit DMG/g, 'Dano CRIT'],
-    [/Energy Regen Rate/g, 'Regen. de Energia'], [/Effect Hit Rate|EHR%?/g, 'Acerto de Efeito'], [/Effect RES|EFF RES%?/g, 'RES a Efeito'],
-    [/Break Effect%?|BREAK%/g, 'Efeito de Quebra'], [/Outgoing Healing/g, 'Cura Realizada'], [/Speed|SPD/g, 'VEL'],
-    [/(\w+) DMG/g, (m, e) => 'Dano ' + (EL_PT[e] || e)], [/ATK%/g, 'ATQ%'], [/\bATK\b/g, 'ATQ'], [/\bHP\b/g, 'PV'], [/HP%/g, 'PV%'],
-    [/Anything/g, 'Qualquer'], [/Defensive Stats/g, 'status defensivos'], [/until|Until|untill/g, 'até'], [/as much as possible/gi, 'o máximo possível'],
-    [/desired (speed build|breakpoint|goal)/gi, 'a meta desejada'], [/breakpoint/gi, 'breakpoint'], [/in combat/g, 'em combate'], [/with buffs/g, 'com buffs'],
-    [/after team buffs/g, 'após buffs do time'], [/if using/g, 'se usar'], [/Less than/g, 'menos de'], [/if needed/g, 'se necessário'],
-    [/ or more/g, ' ou mais'], [/\bOR\b/g, 'OU'], [/ or /g, ' ou '], [/If Desired/g, 'se quiser'], [/aim for/g, 'mire em'], [/Best/g, 'Melhor'], [/then equal/g, 'depois igual'],
-  ];
-  const SKILL_PT = [[/Elation Skill/g, 'Hab. Elation'], [/Memosprite Skill|Memo Skill|M\.Skill/g, 'Hab. do Memoespírito'], [/Memosprite Talent|Memo Talent|M\.Talent/g, 'Talento do Memoespírito'],
-    [/Ultimate|\bUlt\b/g, 'Suprema'], [/Skill/g, 'Habilidade'], [/Talent/g, 'Talento'], [/Basic ATK|Basic/g, 'Ataque Básico'], [/Healing Focus/g, 'foco em cura'], [/DPS Focus/g, 'foco em dano'], [/ or /g, ' ou ']];
-  const tr = (s, rules) => rules.reduce((a, [re, to]) => a.replace(re, to), s || '');
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const prio = s => esc(s).replace(/(&gt;&gt;&gt;|&gt;=|&gt;|=|\/)/g, '<span class="op">$1</span>');
-  const slugify = n => n.toLowerCase().replace(/['’".,!?:]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const nameOf = s => D.names[s] || s.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-  const icon = s => `${IMG}characters/${s}_icon.webp`;
-  const hideBroken = 'onerror="this.style.visibility=\'hidden\'"';
-
-  // tier de cada personagem (o melhor em que aparece)
-  const tierOf = {}, roleOf = {};
-  D.tiers.forEach(t => Object.entries(t.roles).forEach(([r, list]) => list.forEach(s => { if (!tierOf[s]) { tierOf[s] = t.tier; roleOf[s] = r; } })));
-
-  // cabeçalho
-  const gen = new Date(D.generated);
-  $('#stamp').innerHTML = `Atualizado em <b>${gen.toLocaleDateString('pt-BR')}</b> às ${gen.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}<br>Tier list do ${esc(D.source.name)}: ${esc(D.source.tierUpdated.replace(/\//g, ' '))}`;
-  $('#patch').textContent = N.patch ? `Versão ${N.patch}` : 'Versão —';
-  $('#tl-date').textContent = `Fonte: ${D.source.name}`;
-  $('#foot').innerHTML = `Dados: <a href="${D.source.tierList}" target="_blank" rel="noopener">${esc(D.source.name)}</a> · Imagens © HoYoverse, via CDN do Prydwen · Fan app sem fins comerciais.`;
-
-  const face = (s, opts = {}) => {
-    const has = !!D.chars[s];
-    const chip = opts.chip && tierOf[s] ? `<span class="tierchip" style="--tc:var(${TIER_COLOR[tierOf[s]]})">${tierOf[s]}</span>` : '';
-    return `<button class="face${has ? '' : ' nob'}" data-char="${s}" title="${esc(nameOf(s))}${has ? '' : ' (sem build detalhada aqui)'}"><img src="${icon(s)}" alt="" loading="lazy" ${hideBroken}><span>${esc(nameOf(s))}</span>${chip}</button>`;
-  };
-
-  // notícias do patch
-  if (N.banners) {
-    $('#news').innerHTML = `
-      <div class="box">
-        <span class="label">Patch atual</span>
-        <h2>${esc(N.patch)} — ${esc(N.patchName || '')}</h2>
-        <p style="margin:0">${esc(N.summary || '')}</p>
-        <ul class="consensus">${(N.consensus || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
-      </div>
-      <div class="box banners">
-        <span class="label">Banners</span>
-        ${N.banners.map(b => `<div class="banner"><div class="ph">${esc(b.phase)}<br><span style="color:var(--muted);font-weight:500">${b.until ? 'até ' + new Date(b.until + 'T12:00').toLocaleDateString('pt-BR') : b.from ? 'a partir de ' + new Date(b.from + 'T12:00').toLocaleDateString('pt-BR') : ''}</span></div><div class="faces">${b.featured.map(s => `<img src="${icon(s)}" alt="${esc(nameOf(s))}" title="${esc(nameOf(s))}" ${hideBroken}>`).join('')}</div><small style="color:var(--muted);flex-basis:100%">${esc(b.note)}</small></div>`).join('')}
-      </div>`;
-  }
-
-  // tier list
-  const ROLES = ['DPS', 'SUPPORT DPS', 'AMPLIFIER', 'SUSTAIN'];
-  $('#tiers').innerHTML = D.tiers.map(t => `
-    <div class="tier" style="--tc:var(${TIER_COLOR[t.tier] || '--t5'})">
-      <div class="badge">${esc(t.tier)}</div>
-      <div class="lanes">${ROLES.map(r => `<div class="lane"><div class="label">${ROLE_PT[r]}</div><div class="faces-grid">${(t.roles[r] || []).map(s => face(s)).join('') || '<span style="color:var(--muted);font-size:12px">—</span>'}</div></div>`).join('')}</div>
-    </div>`).join('');
-
-  // filtros
-  const built = Object.keys(D.chars).filter(s => !D.chars[s].error);
-  const order = Object.keys(TIER_COLOR);
-  built.sort((a, b) => order.indexOf(tierOf[a]) - order.indexOf(tierOf[b]) || nameOf(a).localeCompare(nameOf(b)));
-  const uniq = k => [...new Set(built.map(s => D.chars[s][k]).filter(Boolean))].sort();
-  uniq('element').forEach(e => $('#f-el').insertAdjacentHTML('beforeend', `<option value="${e}">${EL_PT[e] || e}</option>`));
-  uniq('path').forEach(p => $('#f-path').insertAdjacentHTML('beforeend', `<option value="${p}">${p}</option>`));
-  const renderRoster = () => {
-    const q = $('#q').value.trim().toLowerCase(), el = $('#f-el').value, pa = $('#f-path').value;
-    const list = built.filter(s => (!q || nameOf(s).toLowerCase().includes(q)) && (!el || D.chars[s].element === el) && (!pa || D.chars[s].path === pa));
-    $('#roster').innerHTML = list.map(s => face(s, { chip: true })).join('') || '<div class="empty" style="grid-column:1/-1">Nenhum personagem com esse filtro.</div>';
-  };
-  ['#q', '#f-el', '#f-path'].forEach(id => $(id).addEventListener('input', renderRoster));
-  renderRoster();
-
-  const gearRow = (r, i, folder) => {
-    const main = r.items[0];
-    const fi = r.items.findIndex(x => x.n === 'Flex');
-    const isFlex = r.flex && fi > 0;
-    const name = isFlex ? `2 pç ${main.n}` : (r.items.length > 1 ? r.items.map(x => x.n).join(' + ') : main.n);
-    const sub = isFlex ? `+ 2 pç de: ${r.items.slice(fi + 1).map(x => x.n).join(', ')}` : (folder === 'relics' && !isFlex ? (r.items.length > 1 ? '' : '') : '');
-    const img = `${IMG}${folder}/${main.img || slugify(main.n)}.webp`;
-    return `<li><span class="n">${i + 1}</span><img src="${img}" alt="" loading="lazy" ${hideBroken}><span class="nm"><b>${esc(name)}</b>${main.s ? ` <small style="display:inline">${esc(main.s)}</small>` : ''}${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="pct">${esc(r.pct || '')}</span></li>`;
-  };
-
-  const renderDetail = (s) => {
-    const c = D.chars[s];
-    if (!c) { $('#detail').innerHTML = `<div class="empty">${esc(nameOf(s))} está no ${esc(tierOf[s] || '?')}, mas só coletamos builds de T0 a T1.5. <a href="https://www.prydwen.gg/star-rail/characters/${s}" target="_blank" rel="noopener">Ver no Prydwen</a></div>`; return; }
-    const t = tierOf[s];
-    $('#detail').innerHTML = `
-      <div class="detail">
-        <div class="hero-card">
-          <img class="art" src="${IMG}characters/${s}_full.webp" alt="${esc(c.name)}" onerror="this.onerror=null;this.src='${icon(s)}'">
-          <div class="meta">
-            <h2>${esc(c.name)}</h2>
-            <div class="chips">
-              ${t ? `<span class="chip tierc" style="--tc:var(${TIER_COLOR[t]})">${t} · ${ROLE_PT[roleOf[s]] || ''}</span>` : ''}
-              <span class="chip">${esc(EL_PT[c.element] || c.element)}</span>
-              <span class="chip">${esc(c.path)}</span>
-            </div>
-            <small style="color:var(--muted)">Guia atualizado no Prydwen em ${esc(c.updated)}</small>
-            <a href="https://www.prydwen.gg/star-rail/characters/${s}" target="_blank" rel="noopener">Guia completo no Prydwen ↗</a>
-          </div>
-        </div>
-        <div style="display:grid;gap:16px;min-width:0">
-          <div class="cols">
-            <div class="box"><span class="label">Cones de Luz</span><ol class="rank" style="margin-top:10px">${c.lc.map((r, i) => gearRow(r, i, 'light-cones')).join('') || '<li>—</li>'}</ol></div>
-            <div class="box"><span class="label">Relíquias (4 peças)</span><ol class="rank" style="margin-top:10px">${c.relics.map((r, i) => gearRow(r, i, 'relics')).join('') || '<li>—</li>'}</ol>
-              <span class="label" style="display:block;margin-top:16px">Ornamentos Planares</span><ol class="rank" style="margin-top:10px">${c.planars.map((r, i) => gearRow(r, i, 'relics')).join('') || '<li>—</li>'}</ol></div>
-          </div>
-          <div class="cols">
-            <div class="box"><span class="label">Status principais</span>
-              <dl class="stats" style="margin-top:10px">${Object.entries(c.main).map(([k, v]) => `<dt>${SLOT_PT[k] || k}</dt><dd class="prio">${prio(tr(v, STAT_PT))}</dd>`).join('')}</dl>
-            </div>
-            <div class="box"><span class="label">Substatus</span><p class="prio" style="margin:10px 0 16px">${prio(tr(c.subs, STAT_PT)) || '—'}</p>
-              <span class="label">Prioridade de traços</span><p class="prio" style="margin:10px 0 0">${prio(tr(c.skills, SKILL_PT)) || '—'}</p></div>
-          </div>
-          <div class="box"><span class="label">Melhores times</span>
-            <div class="teams" style="margin-top:10px">${c.teams.map(tm => `<div class="team">${tm.map(x => face(x)).join('')}</div>`).join('') || '—'}</div>
-          </div>
-        </div>
-      </div>`;
-  };
-
-  // navegação por hash: #tier, #builds, #fontes, #b-<slug>
-  const show = (view) => {
-    document.querySelectorAll('section.view').forEach(v => v.hidden = v.id !== 'view-' + view);
-    document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === view)));
-  };
-  const route = () => {
-    const h = location.hash.slice(1);
-    if (h.startsWith('b-')) { show('builds'); renderDetail(h.slice(2)); $('#detail').scrollIntoView({ block: 'start' }); }
-    else if (h === 'builds') { show('builds'); if (!$('#detail').innerHTML) renderDetail(built[0]); }
-    else if (h === 'fontes') show('fontes');
-    else show('tier');
-  };
-  document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.view; }));
-  document.addEventListener('click', e => { const f = e.target.closest('[data-char]'); if (f) location.hash = 'b-' + f.dataset.char; });
-  window.addEventListener('hashchange', route);
-  route();
-
-  // fontes
-  $('#refs').innerHTML = (N.refs || []).map(r => `<a class="box" href="${r.url}" target="_blank" rel="noopener"><b>${esc(r.name)}</b><small>${esc(r.note)}</small></a>`).join('');
-})();
-</script>
+<script src="assets/logic.js"></script>
+<script src="assets/stage.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
