@@ -1,13 +1,12 @@
 // Contexto do patch e banners. Atualizado pela tarefa diária (pesquisa na web).
 window.HSR_NEWS = {
-  updated: "2026-12-01",
+  updated: "2026-12-02",
   patch: "4.7",
   patchName: "Now, Lay Laughter to All Stars",
   patchStart: "2026-11-11",
-  summary: "Versão 4.7 no ar desde 11/11. Destaque: Aha, o primeiro Aeon jogável (5★ Quântico, Elation), que já entrou direto no T0 como Amplificador. Próxima: 4.8 (colab com Zenless Zone Zero, com Ellen e Astra Yao), prevista para 22–23/12. Astra Yao será grátis: basta fazer login a partir da 4.8.",
+  summary: "Versão 4.7 no ar desde 11/11, agora na Fase 2 (desde 02/12): Aha segue em destaque com reprises de Acheron, Dan Heng • Imbibitor Lunae e Jing Yuan, os primeiros a receber Eidolons Afinitivos. Os três também podem ser resgatados grátis num seletor até ~23/12. Próxima: 4.8 (colab com Zenless Zone Zero, com Ellen e Astra Yao), prevista para 22–23/12 (data ainda não oficial).",
   banners: [
-    { phase: "Fase 1", until: "2026-12-02", featured: ["aha", "silver-wolf-lv-999", "sparxie", "yao-guang"], note: "Aha (novo, fica até 22/12) + reprises de Silver Wolf Lv.999, Sparxie e Yao Guang." },
-    { phase: "Fase 2", from: "2026-12-02", featured: ["aha", "acheron", "imbibitor-lunae", "jing-yuan"], note: "Aha continua + reprises de Acheron, Dan Heng • Imbibitor Lunae e Jing Yuan (até 22/12)." }
+    { phase: "Fase 2 (atual)", until: "2026-12-22", featured: ["aha", "acheron", "imbibitor-lunae", "jing-yuan"], note: "Aha continua + reprises de Acheron, Dan Heng • Imbibitor Lunae e Jing Yuan, agora com Eidolons Afinitivos (até 22/12)." }
   ],
   consensus: [
     "Himeko Nova, Castorice e Acheron aparecem no topo de quase todas as listas de DPS.",
@@ -26,6 +25,8 @@ window.HSR_NEWS = {
     { name: "Icy Veins — Colab ZZZ na 4.8", url: "https://www.icy-veins.com/honkai-star-rail/news/honkai-star-rail-x-zenless-zone-zero-version-4-8-collaboration-overview/", note: "Próxima versão" },
     { name: "Game8 — Versão 4.8", url: "https://game8.co/games/Honkai-Star-Rail/archives/634493", note: "Data prevista da 4.8" },
     { name: "Game8 — Astra Yao", url: "https://game8.co/games/Honkai-Star-Rail/archives/634835", note: "Astra Yao grátis na 4.8" },
-    { name: "Timesaver — Astra Yao grátis", url: "https://timesaver.gg/blog/hsr-free-astra-yao", note: "Como resgatar Astra Yao" }
+    { name: "Timesaver — Astra Yao grátis", url: "https://timesaver.gg/blog/hsr-free-astra-yao", note: "Como resgatar Astra Yao" },
+    { name: "GamsGo — Próximos banners", url: "https://www.gamsgo.com/blog/hsr-upcoming-banners", note: "Agenda das fases 4.7" },
+    { name: "Timesaver — 5★ grátis na 4.7", url: "https://timesaver.gg/blog/hsr-4-7-free-5-star", note: "Seletor grátis Acheron/IL/Jing Yuan" }
   ]
 };
