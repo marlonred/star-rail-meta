@@ -1,6 +1,6 @@
 // Contexto do patch e banners. Atualizado pela tarefa diária (pesquisa na web).
 window.HSR_NEWS = {
-  updated: "2026-12-02",
+  updated: "2026-12-06",
   patch: "4.7",
   patchName: "Now, Lay Laughter to All Stars",
   patchStart: "2026-11-11",
@@ -27,6 +27,8 @@ window.HSR_NEWS = {
     { name: "Game8 — Astra Yao", url: "https://game8.co/games/Honkai-Star-Rail/archives/634835", note: "Astra Yao grátis na 4.8" },
     { name: "Timesaver — Astra Yao grátis", url: "https://timesaver.gg/blog/hsr-free-astra-yao", note: "Como resgatar Astra Yao" },
     { name: "GamsGo — Próximos banners", url: "https://www.gamsgo.com/blog/hsr-upcoming-banners", note: "Agenda das fases 4.7" },
-    { name: "Timesaver — 5★ grátis na 4.7", url: "https://timesaver.gg/blog/hsr-4-7-free-5-star", note: "Seletor grátis Acheron/IL/Jing Yuan" }
+    { name: "Timesaver — 5★ grátis na 4.7", url: "https://timesaver.gg/blog/hsr-4-7-free-5-star", note: "Seletor grátis Acheron/IL/Jing Yuan" },
+    { name: "Icy Veins — Fase II da 4.7", url: "https://www.icy-veins.com/honkai-star-rail/news/honkai-star-rail-version-4-7-event-warp-phase-ii-characters/", note: "Reprises da Fase 2 (02/12–22/12)" },
+    { name: "Siliconera — Colab ZZZ na 4.8", url: "https://www.siliconera.com/honkai-star-rail-zenless-zone-zero-crossover-starts-in-4-8/", note: "Ellen e Astra Yao na 4.8" }
   ]
 };
