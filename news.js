@@ -1,6 +1,6 @@
 // Contexto do patch e banners. Atualizado pela tarefa diária (pesquisa na web).
 window.HSR_NEWS = {
-  updated: "2026-12-07",
+  updated: "2026-12-08",
   patch: "4.7",
   patchName: "Now, Lay Laughter to All Stars",
   patchStart: "2026-11-11",
