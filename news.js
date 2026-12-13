@@ -1,6 +1,6 @@
 // Contexto do patch e banners. Atualizado pela tarefa diária (pesquisa na web).
 window.HSR_NEWS = {
-  updated: "2026-12-11",
+  updated: "2026-12-13",
   patch: "4.7",
   patchName: "Now, Lay Laughter to All Stars",
   patchStart: "2026-11-11",
@@ -34,6 +34,7 @@ window.HSR_NEWS = {
     { name: "Timesaver — Data da 4.8", url: "https://timesaver.gg/blog/hsr-4-8-release-date", note: "Data prevista da 4.8 (21–23/12)" },
     { name: "Game8 — Resumo da live 4.8", url: "https://game8.co/games/Honkai-Star-Rail/archives/649261", note: "Banners e datas da Fase 1 da 4.8" },
     { name: "Anime Corner — 4.8 em 23/12", url: "https://animecorner.me/honkai-star-rail-version-4-8-traveler-from-the-film-reel-launches-on-december-23/", note: "Data oficial e reprise de Robin" },
-    { name: "Sportskeeda — Live da 4.8", url: "https://www.sportskeeda.com/esports/hsr-4-8-livestream-summary-release-date-banners-redeem-codes-everything-new-honkai-star-rail", note: "Resumo da live e 4★ da Fase 1" }
+    { name: "Sportskeeda — Live da 4.8", url: "https://www.sportskeeda.com/esports/hsr-4-8-livestream-summary-release-date-banners-redeem-codes-everything-new-honkai-star-rail", note: "Resumo da live e 4★ da Fase 1" },
+    { name: "Dot Esports — Banners da 4.8", url: "https://dotesports.com/honkai/guides/star-rail-4-8-banners", note: "Confirma Ellen e Astra Yao na 4.8" }
   ]
 };
