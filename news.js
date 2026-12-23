@@ -1,17 +1,18 @@
 // Contexto do patch e banners. Atualizado pela tarefa diária (pesquisa na web).
 window.HSR_NEWS = {
-  updated: "2026-12-13",
-  patch: "4.7",
-  patchName: "Now, Lay Laughter to All Stars",
-  patchStart: "2026-11-11",
-  summary: "Versão 4.7 no ar desde 11/11, na Fase 2 (desde 02/12): Aha segue em destaque com reprises de Acheron, Dan Heng • Imbibitor Lunae e Jing Yuan, com Eidolons Afinitivos. O seletor grátis desses três vai até ~23/12. A live de 11/12 confirmou a 4.8 \"Traveler from the Film Reel\" (colab com Zenless Zone Zero) para 23/12 (22/12 nas Américas): Ellen e Astra Yao estreiam junto com a reprise de Robin • Summeretto.",
+  updated: "2026-12-23",
+  patch: "4.8",
+  patchName: "Traveler from the Film Reel",
+  patchStart: "2026-12-23",
+  summary: "Versão 4.8 no ar desde hoje (23/12; 22/12 nas Américas): colab com Zenless Zone Zero. Ellen (Gelo, Destruição) e Astra Yao (Quântico, Harmonia) estreiam e já entram no T0.5 do Prydwen. Astra Yao pode ser resgatada de graça até o fim da 5.0. A live também deu prévia da 5.0.",
   banners: [
-    { phase: "Fase 2 (atual)", until: "2026-12-22", featured: ["aha", "acheron", "imbibitor-lunae", "jing-yuan"], note: "Aha continua + reprises de Acheron, Dan Heng • Imbibitor Lunae e Jing Yuan, agora com Eidolons Afinitivos (até 22/12)." },
-    { phase: "4.8 Fase 1 (próxima)", from: "2026-12-23", featured: ["ellen", "astra-yao", "robin-summeretto"], note: "Colab com ZZZ: Ellen e Astra Yao (novas) + reprise de Robin • Summeretto; 4★ Natasha, Pela e Hanya. Até ~13/01/2027." }
+    { phase: "4.8 Fase 1 (atual)", until: "2027-01-12", featured: ["ellen", "astra-yao", "robin-summeretto"], note: "Colab com ZZZ: Ellen e Astra Yao (novas) + reprise de Robin • Summeretto; 4★ Natasha, Pela e Hanya." },
+    { phase: "4.8 Fase 2 (próxima)", from: "2027-01-13", featured: ["ellen", "astra-yao", "aventurine-waveflair"], note: "Reprise de Aventurine • Waveflair; fontes divergem se Ellen e Astra Yao seguem na Fase 2. Até ~01/02/2027." }
   ],
   consensus: [
     "Himeko Nova, Castorice e Acheron aparecem no topo de quase todas as listas de DPS.",
     "Times de Elation (Silver Wolf Lv.999, Sparxie, Yao Guang, Pearl) dominam o T0 do Prydwen.",
+    "Ellen (DPS) e Astra Yao (amplificadora) estrearam direto no T0.5 do Prydwen.",
     "Hyacine segue como a sustentação mais citada; Huohuo e Dan Heng • Permansor Terrae logo atrás."
   ],
   refs: [
@@ -35,6 +36,9 @@ window.HSR_NEWS = {
     { name: "Game8 — Resumo da live 4.8", url: "https://game8.co/games/Honkai-Star-Rail/archives/649261", note: "Banners e datas da Fase 1 da 4.8" },
     { name: "Anime Corner — 4.8 em 23/12", url: "https://animecorner.me/honkai-star-rail-version-4-8-traveler-from-the-film-reel-launches-on-december-23/", note: "Data oficial e reprise de Robin" },
     { name: "Sportskeeda — Live da 4.8", url: "https://www.sportskeeda.com/esports/hsr-4-8-livestream-summary-release-date-banners-redeem-codes-everything-new-honkai-star-rail", note: "Resumo da live e 4★ da Fase 1" },
-    { name: "Dot Esports — Banners da 4.8", url: "https://dotesports.com/honkai/guides/star-rail-4-8-banners", note: "Confirma Ellen e Astra Yao na 4.8" }
+    { name: "Dot Esports — Banners da 4.8", url: "https://dotesports.com/honkai/guides/star-rail-4-8-banners", note: "Confirma Ellen e Astra Yao na 4.8" },
+    { name: "Gematsu — 4.8 em 23/12", url: "https://www.gematsu.com/2026/12/honkai-star-rail-version-4-8-update-traveler-from-the-film-reel-launches-december-23", note: "Lançamento oficial da 4.8" },
+    { name: "Everything Edinburgh — Banners da 4.8", url: "https://everythingedinburgh.com/games/gaming/hsr-4-8-banners/", note: "Fases e reprises da 4.8" },
+    { name: "TheClick — Banners da 4.8", url: "https://www.theclick.gg/honkai-star-rail-4-8-banners/", note: "Datas da Fase 2 (13/01–01/02)" }
   ]
 };
