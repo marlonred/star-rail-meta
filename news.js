@@ -1,10 +1,10 @@
 // Contexto do patch e banners. Atualizado pela tarefa diária (pesquisa na web).
 window.HSR_NEWS = {
-  updated: "2026-12-23",
+  updated: "2026-12-27",
   patch: "4.8",
   patchName: "Traveler from the Film Reel",
   patchStart: "2026-12-23",
-  summary: "Versão 4.8 no ar desde hoje (23/12; 22/12 nas Américas): colab com Zenless Zone Zero. Ellen (Gelo, Destruição) e Astra Yao (Quântico, Harmonia) estreiam e já entram no T0.5 do Prydwen. Astra Yao pode ser resgatada de graça até o fim da 5.0. A live também deu prévia da 5.0.",
+  summary: "Versão 4.8 no ar desde 23/12 (22/12 nas Américas): colab com Zenless Zone Zero. Ellen (Gelo, Destruição) e Astra Yao (Quântico, Harmonia) estreiam e já entram no T0.5 do Prydwen. Astra Yao pode ser resgatada de graça até o fim da 5.0. A Fase 1 vai até 12/01; a 5.0 (Firefly • Afterflare e Hearthlorn confirmados) deve chegar por volta de 03/02/2027, data ainda não oficial.",
   banners: [
     { phase: "4.8 Fase 1 (atual)", until: "2027-01-12", featured: ["ellen", "astra-yao", "robin-summeretto"], note: "Colab com ZZZ: Ellen e Astra Yao (novas) + reprise de Robin • Summeretto; 4★ Natasha, Pela e Hanya." },
     { phase: "4.8 Fase 2 (próxima)", from: "2027-01-13", featured: ["ellen", "astra-yao", "aventurine-waveflair"], note: "Reprise de Aventurine • Waveflair; fontes divergem se Ellen e Astra Yao seguem na Fase 2. Até ~01/02/2027." }
@@ -39,6 +39,7 @@ window.HSR_NEWS = {
     { name: "Dot Esports — Banners da 4.8", url: "https://dotesports.com/honkai/guides/star-rail-4-8-banners", note: "Confirma Ellen e Astra Yao na 4.8" },
     { name: "Gematsu — 4.8 em 23/12", url: "https://www.gematsu.com/2026/12/honkai-star-rail-version-4-8-update-traveler-from-the-film-reel-launches-december-23", note: "Lançamento oficial da 4.8" },
     { name: "Everything Edinburgh — Banners da 4.8", url: "https://everythingedinburgh.com/games/gaming/hsr-4-8-banners/", note: "Fases e reprises da 4.8" },
-    { name: "TheClick — Banners da 4.8", url: "https://www.theclick.gg/honkai-star-rail-4-8-banners/", note: "Datas da Fase 2 (13/01–01/02)" }
+    { name: "TheClick — Banners da 4.8", url: "https://www.theclick.gg/honkai-star-rail-4-8-banners/", note: "Datas da Fase 2 (13/01–01/02)" },
+    { name: "FandomWire — Personagens da 5.0", url: "https://fandomwire.com/honkai-star-rail-new-characters-version-5-0/", note: "Previsão da 5.0 (~03/02/2027)" }
   ]
 };
